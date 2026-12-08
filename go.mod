@@ -15,8 +15,8 @@ require (
 	github.com/josephburnett/jd v1.9.2
 	github.com/mattn/go-sqlite3 v1.14.53
 	github.com/microcosm-cc/bluemonday v1.0.27
-	github.com/mmcdole/gofeed v1.5.0
-	github.com/ncruces/go-sqlite3 v0.38.1
+	github.com/mmcdole/gofeed v1.7.0
+	github.com/ncruces/go-sqlite3 v0.38.2
 	github.com/philippta/go-template v0.0.0-20220911145045-4556aca435e4
 	github.com/rainycape/unidecode v0.0.0-20150907023854-cb7f23ec59be
 	github.com/sentriz/gormstore v0.0.0-20220105134332-64e31f7f6981
@@ -24,7 +24,7 @@ require (
 	go.senan.xyz/flagconf v0.2.0
 	go.senan.xyz/sqlitenotify v0.0.0-20260513112327-19a2c9e09109
 	go.senan.xyz/taglib v0.15.0
-	go.senan.xyz/wrtag v0.34.1-0.20261126171053-0a904f38f06a
+	go.senan.xyz/wrtag v0.34.1-0.20261208113021-d787ecbf27ea
 	golang.org/x/image v0.48.0
 	golang.org/x/net v0.63.0
 	golang.org/x/sync v0.25.0
@@ -35,7 +35,7 @@ require (
 
 require (
 	github.com/aymerick/douceur v0.2.0 // indirect
-	github.com/go-openapi/jsonpointer v1.0.3 // indirect
+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
 	github.com/gorilla/context v1.1.2 // indirect
 	github.com/gorilla/css v1.0.1 // indirect
 	github.com/gorilla/securecookie v1.1.2 // indirect
@@ -43,7 +43,7 @@ require (
 	github.com/jinzhu/now v1.1.2 // indirect
 	github.com/kr/pretty v0.1.0 // indirect
 	github.com/lib/pq v1.3.0 // indirect
-	github.com/mmcdole/goxpp/v2 v2.0.0 // indirect
+	github.com/mmcdole/goxpp/v2 v2.1.0 // indirect
 	github.com/ncruces/go-sqlite3-wasm/v6 v6.7.35401 // indirect
 	github.com/ncruces/julianday v1.0.0 // indirect
 	github.com/tetratelabs/wazero v1.12.0 // indirect
