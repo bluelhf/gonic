@@ -512,6 +512,13 @@ type TrackGenre struct {
 	Inherited bool `gorm:"not null; default:false"`
 }
 
+type TrackEmbedding struct {
+	TrackID int    `gorm:"primary_key; not null" sql:"default: null; type:int REFERENCES tracks(id) ON DELETE CASCADE"`
+	Mtime   int64  `gorm:"column:mtime; not null; default:0"`
+	Dim     int    `gorm:"not null"`
+	Vec     []byte `gorm:"not null" sql:"type:blob"`
+}
+
 type TrackISRC struct {
 	ISRC    string `gorm:"not null; unique_index:idx_isrc_track" sql:"default: null;"`
 	TrackID int    `gorm:"not null; unique_index:idx_isrc_track" sql:"default: null; type:int REFERENCES tracks(id) ON DELETE CASCADE"`

@@ -46,6 +46,7 @@ type Scanner struct {
 	scanEmbeddedCover  bool
 	genreTree          map[string][]string
 	scanning           *int32
+	embedState
 }
 
 func New(musicDirs []string, db *db.DB, multiValueSettings map[*tags.Spec]tags.MultiValueSetting, tagReader tags.Reader, excludePattern string, scanEmbeddedCover bool, genreTree map[string][]string) *Scanner {
@@ -124,6 +125,8 @@ func (s *Scanner) ScanAndClean(opts ScanOptions) (*State, error) {
 	if err := s.db.SetSetting(db.LastScanTime, strconv.FormatInt(time.Now().Unix(), 10)); err != nil {
 		return nil, fmt.Errorf("set scan time: %w", err)
 	}
+
+	s.triggerEmbed()
 
 	return st, errors.Join(st.errs...)
 }

@@ -86,6 +86,7 @@ func main() {
 
 	confExcludePattern := flag.String("exclude-pattern", "", "regex pattern to exclude files from scan (optional)")
 	confGenreTree := flag.String("genre-tree", "", "path to a tab-separated genre tree file for hierarchical genre browsing (optional)")
+	confEmbedModel := registerEmbedFlag()
 
 	var confMultiValueGenre, confMultiValueArtist, confMultiValueAlbumArtist, confMultiValueISRC multiValueSetting
 	flag.Var(&confMultiValueGenre, "multi-value-genre", "setting for multi-valued genre scanning (optional)")
@@ -218,6 +219,9 @@ func main() {
 		*confScanEmbeddedCover,
 		genreTree,
 	)
+	if confEmbedModel != nil {
+		scannr.SetEmbedConfig(*confEmbedModel)
+	}
 	userAgent := fmt.Sprintf("%s/%s", gonic.Name, gonic.Version)
 
 	podcast := podcast.New(dbc, *confPodcastPath, tagReader, userAgent)
