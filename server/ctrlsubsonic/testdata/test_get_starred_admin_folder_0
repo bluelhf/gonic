@@ -23,9 +23,6 @@
           "genres": [
             {
               "name": "Rock"
-            },
-            {
-              "name": "Pop"
             }
           ],
           "isDir": true,

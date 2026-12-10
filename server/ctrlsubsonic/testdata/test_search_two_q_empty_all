@@ -60,9 +60,6 @@
           "genres": [
             {
               "name": "Rock"
-            },
-            {
-              "name": "Pop"
             }
           ],
           "isDir": true,
@@ -92,11 +89,8 @@
           "coverArt": "al-4",
           "created": "2019-11-30T00:00:00Z",
           "duration": 200,
-          "genre": "Rock",
+          "genre": "Pop",
           "genres": [
-            {
-              "name": "Rock"
-            },
             {
               "name": "Pop"
             }
@@ -335,6 +329,9 @@
           "genres": [
             {
               "name": "Rock"
+            },
+            {
+              "name": "Jazz"
             }
           ],
           "isDir": true,

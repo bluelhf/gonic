@@ -39,6 +39,9 @@
           "genres": [
             {
               "name": "Rock"
+            },
+            {
+              "name": "Jazz"
             }
           ],
           "year": 2020,

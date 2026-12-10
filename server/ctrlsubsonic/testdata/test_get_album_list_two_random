@@ -8,7 +8,7 @@
     "albumList2": {
       "album": [
         {
-          "id": "al-4",
+          "id": "al-3",
           "created": "2019-11-30T00:00:00Z",
           "artistId": "ar-1",
           "artist": "artist-a",
@@ -19,49 +19,31 @@
             }
           ],
           "displayArtist": "artist-a",
-          "title": "album-ab",
-          "album": "album-ab",
-          "coverArt": "al-4",
-          "name": "album-ab",
-          "songCount": 2,
-          "duration": 200,
-          "playCount": 2,
-          "played": "2020-08-02T12:00:00Z",
+          "title": "album-aa",
+          "album": "album-aa",
+          "name": "album-aa",
+          "songCount": 3,
+          "duration": 300,
+          "playCount": 7,
+          "played": "2020-07-01T12:00:00Z",
           "genre": "Rock",
           "genres": [
             {
               "name": "Rock"
-            },
-            {
-              "name": "Pop"
             }
           ],
-          "year": 2019,
+          "year": 2018,
           "isCompilation": false,
           "releaseTypes": [
-            "EP"
+            "Album"
           ],
-          "recordLabels": [
-            {
-              "name": "Domino"
-            },
-            {
-              "name": "Sub Pop"
-            }
-          ],
-          "discTitles": [
-            {
-              "disc": 1,
-              "title": "Disc One"
-            },
-            {
-              "disc": 2,
-              "title": "Disc Two"
-            }
-          ],
-          "musicBrainzId": "00000000-0000-0000-0000-0000000000ab",
+          "recordLabels": [],
+          "discTitles": [],
+          "musicBrainzId": "00000000-0000-0000-0000-0000000000aa",
           "version": "Deluxe Edition",
-          "averageRating": 5
+          "starred": "2020-05-01T12:00:00Z",
+          "userRating": 4,
+          "averageRating": 4
         },
         {
           "id": "al-10",
@@ -103,34 +85,79 @@
           "version": "Deluxe Edition"
         },
         {
-          "id": "al-18",
+          "id": "al-17",
           "created": "2019-11-30T00:00:00Z",
-          "artistId": "ar-1",
-          "artist": "artist-a",
+          "artistId": "ar-19",
+          "artist": "Various Artists",
           "artists": [
             {
-              "id": "ar-1",
-              "name": "artist-a"
+              "id": "ar-19",
+              "name": "Various Artists"
             }
           ],
-          "displayArtist": "artist-a",
-          "title": "empty-album",
-          "album": "empty-album",
-          "name": "empty-album",
-          "songCount": 0,
-          "duration": 0,
+          "displayArtist": "Various Artists",
+          "title": "comp",
+          "album": "comp",
+          "coverArt": "tr-11",
+          "name": "comp",
+          "songCount": 2,
+          "duration": 200,
           "playCount": 0,
           "played": "",
-          "genres": [],
-          "year": 2015,
-          "isCompilation": false,
+          "genre": "Rock",
+          "genres": [
+            {
+              "name": "Rock"
+            },
+            {
+              "name": "Jazz"
+            }
+          ],
+          "year": 2020,
+          "isCompilation": true,
           "releaseTypes": [
-            "Album"
+            "Album",
+            "Compilation"
           ],
           "recordLabels": [],
           "discTitles": [],
           "musicBrainzId": "",
-          "version": ""
+          "version": "Deluxe Edition"
+        },
+        {
+          "id": "al-6",
+          "created": "2019-11-30T00:00:00Z",
+          "artistId": "ar-17",
+          "artist": "The Mighty B (LP)",
+          "artists": [
+            {
+              "id": "ar-17",
+              "name": "The Mighty B (LP)"
+            }
+          ],
+          "displayArtist": "The Mighty B (LP)",
+          "title": "album-ba",
+          "album": "album-ba",
+          "name": "album-ba",
+          "songCount": 1,
+          "duration": 100,
+          "playCount": 0,
+          "played": "",
+          "genre": "Jazz",
+          "genres": [
+            {
+              "name": "Jazz"
+            }
+          ],
+          "year": 2017,
+          "isCompilation": false,
+          "releaseTypes": [
+            "Single"
+          ],
+          "recordLabels": [],
+          "discTitles": [],
+          "musicBrainzId": "00000000-0000-0000-0000-0000000000ba",
+          "version": "Deluxe Edition"
         },
         {
           "id": "al-8",
@@ -173,39 +200,34 @@
           "starred": "2020-06-02T12:00:00Z"
         },
         {
-          "id": "al-6",
+          "id": "al-18",
           "created": "2019-11-30T00:00:00Z",
-          "artistId": "ar-17",
-          "artist": "The Mighty B (LP)",
+          "artistId": "ar-1",
+          "artist": "artist-a",
           "artists": [
             {
-              "id": "ar-17",
-              "name": "The Mighty B (LP)"
+              "id": "ar-1",
+              "name": "artist-a"
             }
           ],
-          "displayArtist": "The Mighty B (LP)",
-          "title": "album-ba",
-          "album": "album-ba",
-          "name": "album-ba",
-          "songCount": 1,
-          "duration": 100,
+          "displayArtist": "artist-a",
+          "title": "empty-album",
+          "album": "empty-album",
+          "name": "empty-album",
+          "songCount": 0,
+          "duration": 0,
           "playCount": 0,
           "played": "",
-          "genre": "Jazz",
-          "genres": [
-            {
-              "name": "Jazz"
-            }
-          ],
-          "year": 2017,
+          "genres": [],
+          "year": 2015,
           "isCompilation": false,
           "releaseTypes": [
-            "Single"
+            "Album"
           ],
           "recordLabels": [],
           "discTitles": [],
-          "musicBrainzId": "00000000-0000-0000-0000-0000000000ba",
-          "version": "Deluxe Edition"
+          "musicBrainzId": "",
+          "version": ""
         },
         {
           "id": "al-15",
@@ -243,7 +265,7 @@
           "version": "Deluxe Edition"
         },
         {
-          "id": "al-3",
+          "id": "al-4",
           "created": "2019-11-30T00:00:00Z",
           "artistId": "ar-1",
           "artist": "artist-a",
@@ -254,34 +276,46 @@
             }
           ],
           "displayArtist": "artist-a",
-          "title": "album-aa",
-          "album": "album-aa",
-          "name": "album-aa",
-          "songCount": 3,
-          "duration": 300,
-          "playCount": 7,
-          "played": "2020-07-01T12:00:00Z",
-          "genre": "Rock",
+          "title": "album-ab",
+          "album": "album-ab",
+          "coverArt": "al-4",
+          "name": "album-ab",
+          "songCount": 2,
+          "duration": 200,
+          "playCount": 2,
+          "played": "2020-08-02T12:00:00Z",
+          "genre": "Pop",
           "genres": [
-            {
-              "name": "Rock"
-            },
             {
               "name": "Pop"
             }
           ],
-          "year": 2018,
+          "year": 2019,
           "isCompilation": false,
           "releaseTypes": [
-            "Album"
+            "EP"
           ],
-          "recordLabels": [],
-          "discTitles": [],
-          "musicBrainzId": "00000000-0000-0000-0000-0000000000aa",
+          "recordLabels": [
+            {
+              "name": "Domino"
+            },
+            {
+              "name": "Sub Pop"
+            }
+          ],
+          "discTitles": [
+            {
+              "disc": 1,
+              "title": "Disc One"
+            },
+            {
+              "disc": 2,
+              "title": "Disc Two"
+            }
+          ],
+          "musicBrainzId": "00000000-0000-0000-0000-0000000000ab",
           "version": "Deluxe Edition",
-          "starred": "2020-05-01T12:00:00Z",
-          "userRating": 4,
-          "averageRating": 4
+          "averageRating": 5
         },
         {
           "id": "al-12",
@@ -312,43 +346,6 @@
           "isCompilation": false,
           "releaseTypes": [
             "Album"
-          ],
-          "recordLabels": [],
-          "discTitles": [],
-          "musicBrainzId": "",
-          "version": "Deluxe Edition"
-        },
-        {
-          "id": "al-17",
-          "created": "2019-11-30T00:00:00Z",
-          "artistId": "ar-19",
-          "artist": "Various Artists",
-          "artists": [
-            {
-              "id": "ar-19",
-              "name": "Various Artists"
-            }
-          ],
-          "displayArtist": "Various Artists",
-          "title": "comp",
-          "album": "comp",
-          "coverArt": "tr-11",
-          "name": "comp",
-          "songCount": 2,
-          "duration": 200,
-          "playCount": 0,
-          "played": "",
-          "genre": "Rock",
-          "genres": [
-            {
-              "name": "Rock"
-            }
-          ],
-          "year": 2020,
-          "isCompilation": true,
-          "releaseTypes": [
-            "Album",
-            "Compilation"
           ],
           "recordLabels": [],
           "discTitles": [],

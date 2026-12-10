@@ -27,11 +27,8 @@
           "duration": 200,
           "playCount": 0,
           "played": "",
-          "genre": "Rock",
+          "genre": "Pop",
           "genres": [
-            {
-              "name": "Rock"
-            },
             {
               "name": "Pop"
             }

@@ -10,17 +10,17 @@
         {
           "value": "Jazz",
           "songCount": 3,
-          "albumCount": 1
+          "albumCount": 2
         },
         {
           "value": "Pop",
           "songCount": 5,
-          "albumCount": 4
+          "albumCount": 3
         },
         {
           "value": "Rock",
           "songCount": 6,
-          "albumCount": 5
+          "albumCount": 4
         }
       ]
     }

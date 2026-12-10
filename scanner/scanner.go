@@ -429,6 +429,9 @@ func (s *Scanner) scanDir(st *State, absPath string) error {
 		if err := populateAlbumDiscTitles(tx, &album, discTitles); err != nil {
 			return fmt.Errorf("populate disc titles: %w", err)
 		}
+		if err := s.refreshMajorityGenres(tx, []int{album.ID}); err != nil {
+			return fmt.Errorf("refresh majority genres: %w", err)
+		}
 		return nil
 	})
 }
@@ -922,7 +925,16 @@ func (s *Scanner) cleanTracks(st *State) error {
 		}
 	}
 	return s.db.TransactionChunked(st.tracksMissing, func(tx *db.DB, chunk []int64) error {
-		return tx.Where(chunk).Delete(&db.Track{}).Error
+		// harvest the albums of the tracks we're about to delete, so we can
+		// refresh their majority genres once the tracks are gone
+		var albumIDs []int
+		if err := tx.Model(&db.Track{}).Where(chunk).Pluck("DISTINCT album_id", &albumIDs).Error; err != nil {
+			return err
+		}
+		if err := tx.Where(chunk).Delete(&db.Track{}).Error; err != nil {
+			return err
+		}
+		return s.refreshMajorityGenres(tx, albumIDs)
 	})
 }
 
@@ -1025,6 +1037,52 @@ func (s *Scanner) cleanArtists(st *State) error {
 	}
 	st.artistsMissing = int(q.RowsAffected)
 	return nil
+}
+
+func (s *Scanner) refreshMajorityGenres(tx *db.DB, albumIDs []int) error {
+	for _, albumID := range albumIDs {
+		genreIDs, err := majorityGenreIDs(tx, albumID)
+		if err != nil {
+			return fmt.Errorf("find majority genre album %d: %w", albumID, err)
+		}
+		if err := tx.Where("album_id=? AND inherited=?", albumID, false).Delete(db.AlbumGenre{}).Error; err != nil {
+			return fmt.Errorf("delete album genres album %d: %w", albumID, err)
+		}
+		rows := make([][]any, 0, len(genreIDs))
+		for _, genreID := range genreIDs {
+			rows = append(rows, []any{genreID, false})
+		}
+		if err := tx.InsertBulkLeftManyRows("album_genres", []string{"album_id", "genre_id", "inherited"}, albumID, rows); err != nil {
+			return fmt.Errorf("insert album genres album %d: %w", albumID, err)
+		}
+	}
+	return nil
+}
+
+func majorityGenreIDs(tx *db.DB, albumID int) ([]int, error) {
+	type rankedGenre struct {
+		GenreID int
+		Rnk     int
+	}
+	var rows []rankedGenre
+	err := tx.Raw(`
+		SELECT tg.genre_id,
+		       RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk
+		FROM tracks t
+		JOIN track_genres tg ON tg.track_id = t.id AND tg.inherited = 0
+		WHERE t.album_id = ?
+		GROUP BY tg.genre_id
+	`, albumID).Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+	genreIDs := make([]int, 0, len(rows))
+	for _, row := range rows {
+		if row.Rnk == 1 {
+			genreIDs = append(genreIDs, row.GenreID)
+		}
+	}
+	return genreIDs, nil
 }
 
 func (s *Scanner) cleanGenres(st *State) error {

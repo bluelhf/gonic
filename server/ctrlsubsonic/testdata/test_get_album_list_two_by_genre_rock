@@ -30,9 +30,6 @@
           "genres": [
             {
               "name": "Rock"
-            },
-            {
-              "name": "Pop"
             }
           ],
           "year": 2018,
@@ -47,62 +44,6 @@
           "starred": "2020-05-01T12:00:00Z",
           "userRating": 4,
           "averageRating": 4
-        },
-        {
-          "id": "al-4",
-          "created": "2019-11-30T00:00:00Z",
-          "artistId": "ar-1",
-          "artist": "artist-a",
-          "artists": [
-            {
-              "id": "ar-1",
-              "name": "artist-a"
-            }
-          ],
-          "displayArtist": "artist-a",
-          "title": "album-ab",
-          "album": "album-ab",
-          "coverArt": "al-4",
-          "name": "album-ab",
-          "songCount": 2,
-          "duration": 200,
-          "playCount": 2,
-          "played": "2020-08-02T12:00:00Z",
-          "genre": "Rock",
-          "genres": [
-            {
-              "name": "Rock"
-            },
-            {
-              "name": "Pop"
-            }
-          ],
-          "year": 2019,
-          "isCompilation": false,
-          "releaseTypes": [
-            "EP"
-          ],
-          "recordLabels": [
-            {
-              "name": "Domino"
-            },
-            {
-              "name": "Sub Pop"
-            }
-          ],
-          "discTitles": [
-            {
-              "disc": 1,
-              "title": "Disc One"
-            },
-            {
-              "disc": 2,
-              "title": "Disc Two"
-            }
-          ],
-          "musicBrainzId": "00000000-0000-0000-0000-0000000000ab",
-          "version": "Deluxe Edition",
-          "averageRating": 5
         },
         {
           "id": "al-12",
@@ -198,6 +139,9 @@
           "genres": [
             {
               "name": "Rock"
+            },
+            {
+              "name": "Jazz"
             }
           ],
           "year": 2020,

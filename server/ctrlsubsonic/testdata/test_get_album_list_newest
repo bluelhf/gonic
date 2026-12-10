@@ -51,6 +51,9 @@
           "genres": [
             {
               "name": "Rock"
+            },
+            {
+              "name": "Jazz"
             }
           ],
           "year": 2020,
@@ -223,11 +226,8 @@
           "duration": 200,
           "playCount": 2,
           "played": "2020-08-02T12:00:00Z",
-          "genre": "Rock",
+          "genre": "Pop",
           "genres": [
-            {
-              "name": "Rock"
-            },
             {
               "name": "Pop"
             }
@@ -260,9 +260,6 @@
           "genres": [
             {
               "name": "Rock"
-            },
-            {
-              "name": "Pop"
             }
           ],
           "year": 2018,
