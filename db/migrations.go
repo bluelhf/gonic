@@ -109,6 +109,7 @@ func (db *DB) Migrate(ctx MigrationContext) error {
 		construct(ctx, "202610081200", migrateClearNegativeAudioProperties),
 		construct(ctx, "202610221200", migrateAddAudioProperties),
 		construct(ctx, "202612051200", migrateClearInvalidMusicBrainzIDs),
+		construct(ctx, "202612091430", migrateShares),
 	}
 
 	return gormigrate.
@@ -1161,4 +1162,8 @@ func migrateClearInvalidMusicBrainzIDs(tx *gorm.DB, _ MigrationContext) error {
 		}
 	}
 	return nil
+}
+
+func migrateShares(tx *gorm.DB, _ MigrationContext) error {
+	return tx.AutoMigrate(Share{}).Error
 }

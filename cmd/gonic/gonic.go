@@ -296,6 +296,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.Handle("/admin/", http.StripPrefix("/admin", chain(ctrlAdmin)))
 	mux.Handle("/rest/", http.StripPrefix("/rest", chain(trim(ctrlSubsonic))))
+	mux.Handle("/share/", http.StripPrefix("/share", chain(ctrlSubsonic.ShareHandler())))
 	mux.Handle("/ping", chain(handlerutil.Message("ok")))
 	mux.Handle("/", chain(http.RedirectHandler(resolveProxyPath("/admin/home"), http.StatusSeeOther)))
 

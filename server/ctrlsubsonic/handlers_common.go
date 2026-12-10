@@ -184,6 +184,7 @@ func (c *Controller) ServeGetUser(r *http.Request) *spec.Response {
 		JukeboxRole:       c.jukebox != nil,
 		PodcastRole:       c.podcasts != nil,
 		DownloadRole:      true,
+		ShareRole:         true,
 		ScrobblingEnabled: true,
 		Folder:            []int{1},
 	}

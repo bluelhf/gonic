@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<meta property="og:title" content="{{.Title}}">
+{{if .Description}}<meta property="og:description" content="{{.Description}}">{{else if .Subtitle}}<meta property="og:description" content="{{.Subtitle}}">{{end}}
+{{if .OGImage}}<meta property="og:image" content="{{.OGImage}}">{{end}}
+<meta property="og:type" content="music.song">
+<style>
+  :root { color-scheme: dark light; --bg: #0f1115; --card: #181b22; --fg: #f3f4f6; --muted: #9ca3af; --accent: #60a5fa; --border: #262a34; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f3f4f6; --card: #ffffff; --fg: #111827; --muted: #6b7280; --accent: #2563eb; --border: #e5e7eb; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); min-height: 100vh; display: flex; justify-content: center; padding: 24px 16px; }
+  .wrap { width: 100%; max-width: 560px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .hero { display: flex; gap: 16px; padding: 20px; align-items: center; }
+  .cover { width: 104px; height: 104px; border-radius: 10px; object-fit: cover; background: var(--border); flex-shrink: 0; }
+  .meta { min-width: 0; }
+  .title { margin: 0 0 4px; font-size: 1.25rem; line-height: 1.3; word-break: break-word; }
+  .sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .desc { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .player-bar { padding: 0 20px 18px; }
+  audio { width: 100%; display: block; }
+  .now { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tracks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .track { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .track:last-child { border-bottom: none; }
+  .track:hover { background: rgba(128,128,128,0.08); }
+  .track.active { background: rgba(96,165,250,0.12); }
+  .track.active .t-title { color: var(--accent); font-weight: 600; }
+  .t-num { width: 22px; text-align: right; color: var(--muted); font-size: 0.85rem; flex-shrink: 0; }
+  .t-info { flex: 1; min-width: 0; }
+  .t-title { font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-artist { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-dur { font-size: 0.8rem; color: var(--muted); flex-shrink: 0; }
+  .t-dl { color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; flex-shrink: 0; }
+  .t-dl:hover { color: var(--fg); background: rgba(128,128,128,0.15); }
+  @media (max-width: 480px) { .hero { flex-direction: column; text-align: center; } .cover { width: 180px; height: 180px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="hero">
+      {{if and .Tracks (index .Tracks 0).HasCover}}
+      <img id="cover" class="cover" src="{{(index .Tracks 0).CoverURL}}" alt="Cover art">
+      {{end}}
+      <div class="meta">
+        <h1 class="title">{{.Title}}</h1>
+        {{if .Subtitle}}<p class="sub">{{.Subtitle}}</p>{{end}}
+        {{if .Description}}<p class="desc">{{.Description}}</p>{{end}}
+      </div>
+    </div>
+    {{if .Tracks}}
+    <div class="player-bar">
+      <div id="now" class="now">{{(index .Tracks 0).Title}}{{if (index .Tracks 0).Artist}} — {{(index .Tracks 0).Artist}}{{end}}</div>
+      <audio id="audio" controls preload="metadata" src="{{(index .Tracks 0).StreamURL}}"></audio>
+    </div>
+    <ul class="tracks" id="tracks">
+      {{range $i, $t := .Tracks}}
+      <li class="track{{if eq $i 0}} active{{end}}" data-idx="{{$i}}" data-src="{{$t.StreamURL}}" data-cover="{{$t.CoverURL}}" data-label="{{$t.Title}}{{if $t.Artist}} — {{$t.Artist}}{{end}}">
+        <span class="t-num">{{$i}}</span>
+        <div class="t-info">
+          <div class="t-title">{{$t.Title}}</div>
+          {{if $t.Artist}}<div class="t-artist">{{$t.Artist}}</div>{{end}}
+        </div>
+        <span class="t-dur">{{$t.DurationStr}}</span>
+        <a class="t-dl" href="{{$t.DownloadURL}}" title="Download" onclick="event.stopPropagation()">&#8595;</a>
+      </li>
+      {{end}}
+    </ul>
+    {{else}}
+    <div class="player-bar"><p class="sub">No tracks available in this share.</p></div>
+    {{end}}
+  </div>
+</div>
+<script>
+(function() {
+  var audio = document.getElementById('audio');
+  var now = document.getElementById('now');
+  var cover = document.getElementById('cover');
+  var items = Array.prototype.slice.call(document.querySelectorAll('#tracks .track'));
+  if (!audio || !items.length) return;
+  items.forEach(function(el, i) {
+    var num = el.querySelector('.t-num');
+    if (num) num.textContent = i + 1;
+    el.addEventListener('click', function() { play(i, true); });
+  });
+  var current = 0;
+  function play(idx, start) {
+    if (idx < 0 || idx >= items.length) return;
+    items[current].classList.remove('active');
+    current = idx;
+    var el = items[current];
+    el.classList.add('active');
+    audio.src = el.getAttribute('data-src');
+    if (now) now.textContent = el.getAttribute('data-label') || '';
+    if (cover && el.getAttribute('data-cover')) cover.src = el.getAttribute('data-cover');
+    if (start) audio.play().catch(function(){});
+  }
+  audio.addEventListener('ended', function() {
+    if (current + 1 < items.length) play(current + 1, true);
+  });
+})();
+</script>
+</body>
+</html>

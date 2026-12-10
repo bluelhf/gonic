@@ -96,6 +96,7 @@ type Response struct {
 	Podcasts              *Podcasts              `xml:"podcasts"              json:"podcasts,omitempty"`
 	NewestPodcasts        *NewestPodcasts        `xml:"newestPodcasts"        json:"newestPodcasts,omitempty"`
 	Bookmarks             *Bookmarks             `xml:"bookmarks"             json:"bookmarks,omitempty"`
+	Shares                *Shares                `xml:"shares"                json:"shares,omitempty"`
 	Starred               *Starred               `xml:"starred"               json:"starred,omitempty"`
 	StarredTwo            *StarredTwo            `xml:"starred2"              json:"starred2,omitempty"`
 	TopSongs              *TopSongs              `xml:"topSongs"              json:"topSongs,omitempty"`
@@ -500,6 +501,22 @@ type Bookmark struct {
 	Comment  string      `xml:"comment,attr"    json:"comment"`
 	Created  time.Time   `xml:"created,attr"    json:"created"`
 	Changed  time.Time   `xml:"changed,attr"    json:"changed"`
+}
+
+type Shares struct {
+	List []*Share `xml:"share" json:"share"`
+}
+
+type Share struct {
+	ID          string        `xml:"id,attr"                    json:"id"`
+	URL         string        `xml:"url,attr"                   json:"url"`
+	Username    string        `xml:"username,attr"              json:"username"`
+	Description string        `xml:"description,attr,omitempty" json:"description,omitempty"`
+	Created     time.Time     `xml:"created,attr"               json:"created"`
+	Expires     *time.Time    `xml:"expires,attr,omitempty"     json:"expires,omitempty"`
+	LastVisited *time.Time    `xml:"lastVisited,attr,omitempty" json:"lastVisited,omitempty"`
+	VisitCount  int           `xml:"visitCount,attr"            json:"visitCount"`
+	Entries     []*TrackChild `xml:"entry,omitempty"            json:"entry,omitempty"`
 }
 
 type Starred struct {

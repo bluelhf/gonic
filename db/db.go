@@ -688,6 +688,28 @@ type Bookmark struct {
 	UpdatedAt   time.Time
 }
 
+type Share struct {
+	ID          int    `gorm:"primary_key"`
+	Code        string `gorm:"not null; unique_index"`
+	User        *User
+	UserID      int `sql:"default: null; type:int REFERENCES users(id) ON DELETE CASCADE"`
+	Description string
+	Items       string
+	ExpiresAt   *time.Time
+	LastVisited *time.Time
+	VisitCount  int
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+}
+
+func (s *Share) GetItems() []specid.ID {
+	return splitIDs(s.Items, ",")
+}
+
+func (s *Share) SetItems(items []specid.ID) {
+	s.Items = join(items, ",")
+}
+
 type InternetRadioStation struct {
 	ID          int `gorm:"primary_key"`
 	StreamURL   string
