@@ -190,6 +190,7 @@ func (s *Scanner) ExecuteWatch(ctx context.Context) error {
 			}
 			s.StopScanning()
 			clear(batchSeen)
+			s.triggerEmbed()
 
 		case event := <-watcher.Events:
 			if event.Op&(fsnotify.Remove) == fsnotify.Remove {
