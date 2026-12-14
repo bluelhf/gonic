@@ -87,6 +87,15 @@ func TestSearchThree(t *testing.T) {
 		// trailing * is treated as a prefix wildcard (iSub and similar clients)
 		query{url.Values{"query": {"albu*"}}, "q_prefix_albu", false},
 		query{url.Values{"query": {"artist-*"}}, "q_prefix_artist", false},
+		query{url.Values{"query": {"artist"}, "artistOffset": {"1"}, "artistCount": {"2"}}, "q_artist_page", false},
+		query{url.Values{"query": {"artist-a"}, "musicFolderId": {"0"}}, "q_artist_a_folder_0", false},
+		query{url.Values{"query": {"artist"}, "musicFolderId": {"1"}}, "q_artist_folder_1", false},
+		// tracks on albums where their artist isn't the album artist: artist-x only appears on
+		// a compilation, artist-b too but also has an album of their own, whose tracks don't match
+		query{url.Values{"query": {"artist-x"}}, "q_track_artist", false},
+		query{url.Values{"query": {"artist-b"}}, "q_track_and_album_artist", false},
+		query{url.Values{"query": {"artist-b"}, "musicFolderId": {"0"}}, "q_track_and_album_artist_folder_0", false},
+		query{url.Values{"query": {"artist-b"}, "musicFolderId": {"1"}}, "q_track_and_album_artist_folder_1", false},
 	)
 }
 
@@ -119,6 +128,9 @@ func TestGetSongsByGenre(t *testing.T) {
 		query{url.Values{"genre": {"Jazz"}, "count": {"50"}}, "jazz", false},
 		query{url.Values{"genre": {"Pop"}, "count": {"50"}}, "pop", false},
 		query{url.Values{"genre": {"Rock"}, "count": {"50"}, "musicFolderId": {"1"}}, "rock_folder_1", false},
+		query{url.Values{"genre": {"Rock"}, "offset": {"1"}, "count": {"2"}}, "rock_page", false},
+		query{url.Values{"genre": {"Rock"}, "offset": {"1"}, "count": {"1"}, "musicFolderId": {"1"}}, "rock_folder_1_page", false},
+		query{url.Values{"genre": {"missing"}, "count": {"2"}}, "missing", false},
 	)
 }
 

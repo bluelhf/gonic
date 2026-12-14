@@ -27,11 +27,11 @@ func (c *Controller) ServeGetArtists(r *http.Request) *spec.Response {
 	var artists []*spec.ArtistRow
 	q := c.dbc.
 		Scopes(spec.LoadArtistByTags(user.ID)).
-		Joins("JOIN album_credits ON album_credits.artist_id=artists.id AND album_credits.role=?", db.RoleAlbumArtist).
+		Joins("CROSS JOIN album_credits ON album_credits.artist_id=artists.id AND album_credits.role=?", db.RoleAlbumArtist).
 		Order("artists.name COLLATE NOCASE")
 	if m := getMusicFolder(c.musicPaths, params); m != "" {
 		q = q.
-			Joins("JOIN albums ON albums.id=album_credits.album_id").
+			Joins("CROSS JOIN albums ON albums.id=album_credits.album_id").
 			Scopes(spec.WithAlbumRootDir(m))
 	}
 	if err := q.Find(&artists).Error; err != nil {
@@ -236,9 +236,10 @@ func (c *Controller) ServeSearchThree(r *http.Request) *spec.Response {
 	default:
 		q = q.Where(`name LIKE ? OR name_u_dec LIKE ?`, fuzzy, fuzzy)
 	}
+	// Keep artists outermost so SQLite can filter and page before visiting all album credits.
 	q = q.
-		Joins("JOIN album_credits ON album_credits.artist_id=artists.id AND album_credits.role=?", db.RoleAlbumArtist).
-		Joins("JOIN albums ON albums.id=album_credits.album_id").
+		Joins("CROSS JOIN album_credits ON album_credits.artist_id=artists.id AND album_credits.role=?", db.RoleAlbumArtist).
+		Joins("CROSS JOIN albums ON albums.id=album_credits.album_id").
 		Scopes(spec.WithAlbumRootDir(musicFolder)).
 		Offset(params.GetOrInt("artistOffset", 0)).
 		Limit(params.GetOrInt("artistCount", 20))
@@ -279,7 +280,13 @@ func (c *Controller) ServeSearchThree(r *http.Request) *spec.Response {
 		q = q.Where(`tracks.tag_brainz_id = ?`, query)
 	case isAll:
 	default:
-		q = q.Where(`tracks.tag_title LIKE ? OR tracks.tag_title_u_dec LIKE ?`, fuzzy, fuzzy)
+		q = q.Where(`tracks.tag_title LIKE ? OR tracks.tag_title_u_dec LIKE ? OR EXISTS (
+			SELECT 1 FROM track_credits
+			JOIN artists ON artists.id=track_credits.artist_id
+			LEFT JOIN album_credits ON album_credits.album_id=tracks.album_id AND album_credits.artist_id=artists.id AND album_credits.role=?
+			WHERE track_credits.track_id=tracks.id AND track_credits.role=? AND album_credits.artist_id IS NULL
+				AND (artists.name LIKE ? OR artists.name_u_dec LIKE ?)
+		)`, fuzzy, fuzzy, db.RoleAlbumArtist, db.RoleArtist, fuzzy, fuzzy)
 	}
 	q = q.Offset(params.GetOrInt("songOffset", 0)).
 		Limit(params.GetOrInt("songCount", 20))
@@ -482,7 +489,7 @@ func (c *Controller) ServeGetSongsByGenre(r *http.Request) *spec.Response {
 		Joins("JOIN genres ON track_genres.genre_id=genres.id AND genres.name=?", genre).
 		Offset(params.GetOrInt("offset", 0)).
 		Limit(params.GetOrInt("count", 10)).
-		Group("tracks.id")
+		Order("tracks.id")
 	if err := q.Find(&tracks).Error; err != nil {
 		return spec.NewError(0, "error finding tracks: %v", err)
 	}
